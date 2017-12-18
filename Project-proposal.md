@@ -1,86 +1,107 @@
-#  **1. Automating breast cancer diagnosis using histological data (Challenge)**
-Website: https://iciar2018-challenge.grand-challenge.org
+#  **1. Automating breast cancer diagnosis using histological data (challenge)**
+url: https://iciar2018-challenge.grand-challenge.org
 ***
 
-- Breast cancer diagnosis using histological images.
+- Breast cancer diagnosis using microscopic images.
 - Build detection and evaluation tool to reduce human evaluation time of histological images.
 
 **Dataset 1**
 - H&E stained breast histology microscopy images (.tiff)
 - RGB (2048x1536)
-- 400+ labeled microscopy images (100 per class)
+- 400+ labeled microscopy images (4x classes: 100 samples per class)
 
+**Benign example:**
+
+![Benign](https://iciar2018-challenge.grand-challenge.org/site/ICIAR2018-Challenge/serve/public_html/benign.png/)
 
 **Dataset 2**
 - 10 pixel-wise labeled and 20 non-labeled (.svs and .xml annotations)
-- RGB (variable size)
+- RGB (variable image size)
+
+**Example:**
+
+![](https://iciar2018-challenge.grand-challenge.org/site/ICIAR2018-Challenge/serve/public_html/A08_thumb.png/)
 
 **Part A** - Classification task using dataset 1
 - Four classes: normal, benign, in situ carcinoma and invasive carcinoma
 
 **Part B** - Detection task using dataset 2
-- Pixel-wise labelling
-
-***
+- Pixel-wise labelling task
 
 
 
-- Independent test data will be provided (23th January 2018)
-- Python script is provided for reading .svs and the .xml
-- Part of the ICIAR 2018 conference
+Independent test dataset will be provided on 23th January 2018
+Python script is provided for reading .svs and the .xml
+Part of the ICIAR 2018 conference
 
 Reference paper: 
 http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0177544
 
 
-****2. Retinopathy detection****
+***
 
-# Dataset 1 - Grand challenge
+# **2. Diabetic retinopathy (DR) detection using retinal fundus images**
+- development and evaluation of image analysis algorithms for early detection of diabetic retinopathy. 
+- Several databases exists with OCT data for DR detection.
+- The idea is to build a DR classifier by merging two datasets. The idea is take advantage of the existent of large dataset (dataset 2 described below) to train a model with this data and evaluate it with a smaller, but more reliable dataset (dataset 1 described below).
+
+**Dataset 1 - IDRiD (Indian Diabetic Retinopathy Image Dataset (Challenge)**
 https://idrid.grand-challenge.org/data/
+- The first database representative of an Indian population.
+- The only dataset constituting typical diabetic retinopathy lesions and normal retinal structures annotated at a pixel level
+- Has Information on the disease severity of diabetic retinopathy, and diabetic macular edema for each image
 
-# Dataset 2 - Kaggle
+- 516 images
+- RGB (4288x2848 in .jpg format)
+- 50-degree fov, centered near to the macula
+-  81 (DR) and 164 (non-DR)
+- Pixel level annotations - Micro aneurysms, soft exudates, hard exudates and haemorrhages
+- fov annotations 
+- Gradings on 516 images (grading based on Clinical Diabetic Retinophaty Scale - .csv)
+Classification scale: http://www.icoph.org/downloads/Diabetic-Retinopathy-Scale.pdf
+The macular edema severity was decided based on occurrences of hard exudates near to macula center region.
+- Availability of Training Set: January End
+- Availability of Testing Set: Early March
+
+
+**Example:**
+
+![](https://idrid.grand-challenge.org/site/IDRiD/serve/public_html/sample.jpg/)
+
+**Challenge tasks**
+
+**Task 1** - Segmentation of retinal lesions associated with diabetic retinopathy as microaneurysms, hemorrhages, hard exudates and soft exudates
+**Task 2** - Disease Grading: Classification of fundus images according to the severity level of diabetic retinopathy and diabetic macular edema. 
+**Task 3** - Optic Disc and Fovea Detection: Automatic localization of optic disc and fovea center coordinates and also segmentation of optic disc.
+- This Challenge is organized in conjunction with the 2018 IEEE International Symposium on Biomedical Imaging  (ISBI-2018).
+
+
+# **Dataset 2** - Diabetic retinopathy detection (Kaggle competition)
 https://www.kaggle.com/c/diabetic-retinopathy-detection
 
-# Dataset 3 - ROC
-http://webeye.ophth.uiowa.edu/ROC/
+
+- 35,000 images
+- left and right is provided for every subject
+- A clinician has rated the presence of diabetic retinopathy in each image on a scale of 0 to 4, according to the following scale:
+0 - No DR
+1 - Mild
+2 - Moderate
+3 - Severe
+4 - Proliferative DR
 
 
+- Data is much more corrupted:
 
-**1. Lung cancer detection using X-Ray images**
-
-# Dataset 1 - NIH Chest X-Rays
-NIH Chest X-ray Dataset is comprised of 112,120 X-ray images with disease labels from 30,805 unique patients
-https://www.kaggle.com/nih-chest-xrays/data
-15 diseased classes
-
-**2. Detection breast cancer**
-
-# Dataset 1 - MIAS Mammography
-https://www.kaggle.com/kmader/mias-mammography
-
-#Dataset 2 - Synapse
-https://www.synapse.org/#!Synapse:syn4224222/wiki/401743
-
-# Dataset 3 - Marathon
-http://marathon.csee.usf.edu/Mammography/Database.html
+"The images in the dataset come from different models and types of cameras, which can affect the visual appearance of left vs. right. Some images are shown as one would see the retina anatomically (macula on the left, optic nerve on the right for the right eye). Others are shown as one would see through a microscope condensing lens (i.e. inverted, as one sees in a typical live eye exam)."
 
 
-**2. Retinopathy detection**
+***
 
-# Dataset 1 - Grand challenge
-https://idrid.grand-challenge.org/data/
-
-# Dataset 2 - Kaggle
-https://www.kaggle.com/c/diabetic-retinopathy-detection
-
-# Dataset 3 - ROC
-http://webeye.ophth.uiowa.edu/ROC/
-
-
-4. Predicting Alzheimer's using longitudinal MRI data
+# **3. Predicting Alzheimer's using longitudinal MRI data**
 
 # Dataset 1 - Oasis
 http://www.oasis-brains.org
+- This set consists of a cross-sectional collection of 416 subjects aged 18 to 96.  For each subject, 3 or 4 individual T1-weighted MRI scans obtained in single scan sessions are included.  The subjects are all right-handed and include both men and women.  100 of the included subjects over the age of 60 have been clinically diagnosed with very mild to moderate Alzheimer’s disease (AD).  Additionally, a reliability data set is included containing 20 nondemented subjects imaged on a subsequent visit within 90 days of their initial session.
 
 # Dataset 2 - UCL
 https://www.ucl.ac.uk/drc/research/methods/miriad-scan-database
