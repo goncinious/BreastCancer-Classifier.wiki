@@ -1,4 +1,4 @@
-#  **1. Automating breast cancer diagnosis using histological data (challenge)**
+#  **1. Automating breast cancer diagnosis using histological data (ICIAR2018 Challenge)**
 url: https://iciar2018-challenge.grand-challenge.org
 ***
 
@@ -40,7 +40,30 @@ http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0177544
 
 ***
 
-# **2. Diabetic retinopathy (DR) detection using retinal fundus images**
+#  **2. Automating breast cancer diagnosis using histological data (CAMELYON17)**
+url: https://camelyon17.grand-challenge.org/home/
+***
+
+- Automated detection and classification of breast cancer metastases in whole-slide images of histological lymph node sections
+
+- Last year’s CAMELYON16 focused on the detection of lymph node metastases, both on a lesion-level and on a slide-level. This year we move up to patient-level analysis, which requires combining the detection and classification of metastases in multiple lymph node slides into one outcome: a pN-stage
+N-stage - whether the cancer has spread to the regional lymph nodes
+
+**Dataset**
+
+- whole-slide images (WSI) of hematoxylin and eosin (H&E) stained lymph node sections.
+On a lesion-level: with detailed annotations of metastases in WSI.
+On a patient-level: with a pN-stage label per patient.
+-  For training, 100 patients will be provided and another 100 patients for testing. This means we will release 1000 slides with 5 slides per patient .
+
+**Example:**
+
+![](https://camelyon17.grand-challenge.org/site/CAMELYON17/serve/public_html/example_high_resolution.png/)
+
+
+***
+
+# **3. Diabetic retinopathy (DR) detection using retinal fundus images**
 - development and evaluation of image analysis algorithms for early detection of diabetic retinopathy. 
 - Several databases exists with OCT data for DR detection.
 - The idea is to build a DR classifier by merging two datasets. The idea is take advantage of the existent of large dataset (dataset 2 described below) to train a model with this data and evaluate it with a smaller, but more reliable dataset (dataset 1 described below).
@@ -90,18 +113,9 @@ https://www.kaggle.com/c/diabetic-retinopathy-detection
 4 - Proliferative DR
 
 
-- Data is much more corrupted:
+- Data is more corrupted:
 
 "The images in the dataset come from different models and types of cameras, which can affect the visual appearance of left vs. right. Some images are shown as one would see the retina anatomically (macula on the left, optic nerve on the right for the right eye). Others are shown as one would see through a microscope condensing lens (i.e. inverted, as one sees in a typical live eye exam)."
 
 
 ***
-
-# **3. Predicting Alzheimer's using longitudinal MRI data**
-
-# Dataset 1 - Oasis
-http://www.oasis-brains.org
-- This set consists of a cross-sectional collection of 416 subjects aged 18 to 96.  For each subject, 3 or 4 individual T1-weighted MRI scans obtained in single scan sessions are included.  The subjects are all right-handed and include both men and women.  100 of the included subjects over the age of 60 have been clinically diagnosed with very mild to moderate Alzheimer’s disease (AD).  Additionally, a reliability data set is included containing 20 nondemented subjects imaged on a subsequent visit within 90 days of their initial session.
-
-# Dataset 2 - UCL
-https://www.ucl.ac.uk/drc/research/methods/miriad-scan-database
